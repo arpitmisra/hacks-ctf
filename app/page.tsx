@@ -1,14 +1,16 @@
 import { Nav } from "@/components/nav"
 import { Hero } from "@/components/hero"
+import { UnlockingSection } from "@/components/unlocking-section"
 import { SectionTitle } from "@/components/section-title"
 import { StatsStrip } from "@/components/stats-strip"
 import { Passes } from "@/components/passes"
 
 export default function Page() {
   return (
-    <main>
+    <main className="pt-[72px]">
       <Nav />
       <Hero />
+      <UnlockingSection />
 
       <section id="speakers" className="py-16 md:py-20">
         <SectionTitle kicker="Our">Speakers</SectionTitle>

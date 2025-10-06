@@ -119,8 +119,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-monument);
+  --font-mono: var(--font-monument);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -201,12 +201,41 @@
   border-radius: 1rem;
 }
 
-/* Keep existing base */
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(45deg); }
+  50% { transform: translateY(-20px) rotate(45deg); }
+  100% { transform: translateY(0px) rotate(45deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce 4s ease-in-out infinite;
+}
+
+.font-outline-2 {
+  -webkit-text-stroke: 2px white;
+}
+
+/* Base styles */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#19002b] text-white min-h-screen;
+    font-family: var(--font-monument);
   }
 }

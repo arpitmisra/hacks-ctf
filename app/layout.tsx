@@ -2,19 +2,12 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
-import { Bebas_Neue, Poppins } from "next/font/google"
+import localFont from 'next/font/local'
 import { Suspense } from "react"
 
-const display = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-display",
-})
-
-const body = Poppins({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-body",
+const monumentExtended = localFont({
+  src: './fonts/PPMonumentExtended-Regular.otf',
+  variable: '--font-monument',
 })
 
 export const metadata: Metadata = {
@@ -25,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} antialiased`}>
-      <body className="font-sans">
+    <html lang="en" className={`${monumentExtended.variable} antialiased`}>
+      <body className="font-monument">
         <Suspense fallback={null}>{children}</Suspense>
         <Analytics />
       </body>
